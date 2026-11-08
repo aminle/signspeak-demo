@@ -1,0 +1,120 @@
+{
+  "schema": "signspeak-browser-v1",
+  "input_shape": [
+    30,
+    150
+  ],
+  "labels": [
+    "hello",
+    "bye",
+    "please",
+    "thankyou",
+    "yes",
+    "no",
+    "go",
+    "wait",
+    "finish",
+    "drink",
+    "water",
+    "food",
+    "hungry",
+    "thirsty",
+    "home",
+    "mom",
+    "dad",
+    "callonphone",
+    "talk",
+    "listen",
+    "look",
+    "read",
+    "sick",
+    "sleep",
+    "happy",
+    "sad",
+    "bad",
+    "like",
+    "hot",
+    "open"
+  ],
+  "threshold": 0.8,
+  "weights": [
+    {
+      "shape": [
+        150,
+        256
+      ],
+      "offset": 0,
+      "length": 38400
+    },
+    {
+      "shape": [
+        64,
+        256
+      ],
+      "offset": 38400,
+      "length": 16384
+    },
+    {
+      "shape": [
+        256
+      ],
+      "offset": 54784,
+      "length": 256
+    },
+    {
+      "shape": [
+        64,
+        128
+      ],
+      "offset": 55040,
+      "length": 8192
+    },
+    {
+      "shape": [
+        32,
+        128
+      ],
+      "offset": 63232,
+      "length": 4096
+    },
+    {
+      "shape": [
+        128
+      ],
+      "offset": 67328,
+      "length": 128
+    },
+    {
+      "shape": [
+        32,
+        64
+      ],
+      "offset": 67456,
+      "length": 2048
+    },
+    {
+      "shape": [
+        64
+      ],
+      "offset": 69504,
+      "length": 64
+    },
+    {
+      "shape": [
+        64,
+        30
+      ],
+      "offset": 69568,
+      "length": 1920
+    },
+    {
+      "shape": [
+        30
+      ],
+      "offset": 71488,
+      "length": 30
+    }
+  ],
+  "weights_sha256": "ce6d7794a176aef8dffed97c62ba3aa856ec2933f1a1a6397168b95c021e8f2b",
+  "source_sha256": "4b77939e64310f4446198b45442cad5d53f1f923cb6cdc4c70b158ec9cd7e046"
+}
