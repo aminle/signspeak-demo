@@ -1,15 +1,18 @@
-import {loadEngine,recognizeFrames,createPreviewHandDetector,createPreviewPoseDetector} from './engine.mjs?v=20261208-latest-model';
-import {startHandPreview} from './hand-preview.mjs?v=20261208-latest-model';
-import {initReferences} from './references.mjs?v=20261208-latest-model';
-import {VOCABULARY} from './vocabulary.mjs?v=20261208-latest-model';
+import {loadEngine,recognizeFrames,createPreviewHandDetector,createPreviewPoseDetector} from './engine.mjs?v=20261208-message';
+import {startHandPreview} from './hand-preview.mjs?v=20261208-message';
+import {initReferences} from './references.mjs?v=20261208-message';
+import {VOCABULARY} from './vocabulary.mjs?v=20261208-message';
+import {initMessageBuilder} from './message-builder.mjs?v=20261208-message';
 const $=id=>document.getElementById(id), delay=ms=>new Promise(r=>setTimeout(r,ms));
 let stream,token=0,busy=false,aborter,installPrompt,lastWord='';
 let handPreview,phase='idle';
 let references;
 const pretty=label=>({thankyou:'Thank you',callonphone:'Call on phone'}[label]||label);
+const message=initMessageBuilder({vocabulary:VOCABULARY,format:pretty});
 function status(text){$('status').textContent=text;}
 function overlay(text,mode=''){$('overlay').textContent=text;$('overlay').className=mode;}
 function closeCamera(){
+  message.invalidate();message.stopSpeech();
   token++;aborter?.abort();stream?.getTracks().forEach(t=>t.stop());stream=null;
   handPreview?.close();handPreview=null;phase='idle';$('tracking-row').hidden=true;
   references?.stopVideo();
@@ -50,6 +53,7 @@ $('show-hands').addEventListener('change',()=>handPreview?.setEnabled($('show-ha
 $('record').onclick=async()=>{
   if(busy||!stream)return;
   busy=true;$('record').disabled=true;$('result').hidden=true;lastWord='';
+  message.invalidate();
   const own=token;aborter=new AbortController();const signal=aborter.signal,frames=[];
   try{
     phase='countdown';
@@ -76,6 +80,7 @@ $('record').onclick=async()=>{
     const result=await recognizeFrames(frames,signal,text=>{if(own===token)status(text)});
     if(own!==token)return;
     lastWord=pretty(result.label);$('word').textContent=lastWord;
+    message.setPrediction(result);
     $('confidence').textContent=`${Math.round(result.confidence*100)}% model confidence · ${result.accepted?'Please check the suggestion.':'Uncertain. Try the sign again.'}`;
     $('alternatives').replaceChildren();
     for(const alternative of result.top3.slice(1)){const tag=document.createElement('span');tag.textContent=`${pretty(alternative.label)} ${Math.round(alternative.confidence*100)}%`;$('alternatives').append(tag);}

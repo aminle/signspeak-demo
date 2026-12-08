@@ -39,6 +39,21 @@ The classifier, exported weights, feature normalization, thresholds and capture
 sampling are unchanged. The 32 classifier and nine preprocessing compatibility
 checks still pass. These additions do not establish a new phone accuracy score.
 
+## Build a message — 8 December 2026
+
+The Translate screen includes an editable message card. After recognition, check
+the suggestion and choose **Add “[word]” to message**. Only accepted predictions
+from the active 30-word vocabulary can be added, and each result can be added
+once. New attempts invalidate the old result while preserving the message.
+Words are never added automatically. The reference selection does not affect it.
+
+Type or edit up to 2,000 characters, then choose **Speak message**, **Copy**,
+**Undo** or **Clear**. Clear can be undone. If clipboard access is unavailable,
+the text is selected for manual copying. Device speech availability varies.
+Messages stay in page memory, survive camera closure and navigation inside the
+app, and clear on reload. No message storage, analytics or upload is added.
+Combining words does not translate ASL grammar or recognize continuous signing.
+
 ## Current model and limitations
 
 The phone uses the same frozen CAR prototype checkpoint as the latest laptop

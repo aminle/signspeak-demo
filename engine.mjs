@@ -1,6 +1,6 @@
-import {extract,prepare} from './features.mjs?v=20261208-latest-model';
-import {buildClassifier,classify} from './classifier.mjs?v=20261208-latest-model';
-import {VOCABULARY,SOURCE_MODEL_SHA256,FEATURE_SCHEMA,INFERENCE_SHA256} from './vocabulary.mjs?v=20261208-latest-model';
+import {extract,prepare} from './features.mjs?v=20261208-message';
+import {buildClassifier,classify} from './classifier.mjs?v=20261208-message';
+import {VOCABULARY,SOURCE_MODEL_SHA256,FEATURE_SCHEMA,INFERENCE_SHA256} from './vocabulary.mjs?v=20261208-message';
 const CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35';
 const HAND = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 const POSE = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
@@ -21,7 +21,7 @@ export function loadEngine(notify=()=>{}) {
     await tf.setBackend('cpu'); await tf.ready();
     tasks = await import(`${CDN}/vision_bundle.mjs`);
     const [manifest,weights,wasm,hands,pose] = await Promise.all([
-      read('./model/model.json?v=20261208-latest-model'),read('./model/weights.bin?v=20261208-latest-model','arrayBuffer'),
+      read('./model/model.json?v=20261208-message'),read('./model/weights.bin?v=20261208-message','arrayBuffer'),
       tasks.FilesetResolver.forVisionTasks(`${CDN}/wasm`),
       read(HAND,'arrayBuffer'),read(POSE,'arrayBuffer')]);
     if (await sha(weights) !== manifest.weights_sha256) throw Error('Model check failed. Reload the app.');

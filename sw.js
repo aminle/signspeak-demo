@@ -1,6 +1,6 @@
-const CACHE='signspeak-shell-v4-latest-model';
-const VERSION='20261208-latest-model';
-const SHELL=['./','./index.html','./style.css','./app.mjs','./engine.mjs','./hand-preview.mjs','./references.mjs','./references.json','./classifier.mjs','./features.mjs','./vocabulary.mjs','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./README.md',...['style.css','app.mjs','engine.mjs','hand-preview.mjs','references.mjs','references.json','features.mjs','classifier.mjs','vocabulary.mjs'].map(name=>`./${name}?v=${VERSION}`)];
+const CACHE='signspeak-shell-v5-message';
+const VERSION='20261208-message';
+const SHELL=['./','./index.html','./style.css','./app.mjs','./engine.mjs','./hand-preview.mjs','./message-builder.mjs','./references.mjs','./references.json','./classifier.mjs','./features.mjs','./vocabulary.mjs','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png','./README.md',...['style.css','app.mjs','engine.mjs','hand-preview.mjs','message-builder.mjs','references.mjs','references.json','features.mjs','classifier.mjs','vocabulary.mjs'].map(name=>`./${name}?v=${VERSION}`)];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL.map(path=>new Request(path,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('signspeak-shell-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

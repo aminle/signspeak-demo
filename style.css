@@ -20,3 +20,17 @@
 .chips button:hover{background:#e0eedc;border-color:#087e77}
 
 .tracking-legend{margin:8px 0 0;font-size:11px;color:#597366}.tracking-row #hand-status{flex:1;min-width:0}
+
+.message-card{margin:22px 0;padding:20px;background:#fff;border:1px solid #d9e5d6;border-radius:23px}
+.message-card h2{margin:0;font-size:23px;letter-spacing:-.5px}
+.message-help,.message-status{font-size:12px;color:#597366;line-height:1.7}
+.message-card #message-add{width:100%;margin:5px 0 18px;font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.message-card textarea{display:block;width:100%;resize:vertical;min-height:112px;max-height:340px;border:1px solid #cadaca;border-radius:14px;padding:14px;background:#fff;color:#183f39;font:inherit;font-size:18px;line-height:1.6;scroll-margin-bottom:100px}
+.message-card textarea:focus-visible{outline:3px solid #d0a642;outline-offset:4px}
+.message-card textarea::placeholder{font-size:15px;color:#6a7d72}
+.message-card .primary{width:100%;margin:14px 0 10px}
+.message-actions{display:flex;flex-wrap:wrap;gap:8px}
+.message-actions button{flex:1;min-width:65px;padding:12px 10px;font-size:13px}
+.message-card button:disabled{cursor:default}
+.message-status{min-height:21px;margin:14px 0 0}
+.message-card .footnote{margin:10px 0 0}
