@@ -1,5 +1,5 @@
 {
-  "schema": "signspeak-browser-v1",
+  "schema": "signspeak-browser-v2",
   "input_shape": [
     30,
     150
@@ -20,7 +20,7 @@
     "hungry",
     "thirsty",
     "home",
-    "mom",
+    "car",
     "dad",
     "callonphone",
     "talk",
@@ -37,6 +37,10 @@
     "open"
   ],
   "threshold": 0.8,
+  "confidence_decimals": 4,
+  "feature_schema": "signspeak-landmarks-v3-aspect-height",
+  "inference_aggregation": "mean_original_and_anatomically_mirrored",
+  "inference_semantics_sha256": "113d5d5778e54aaa12a85676ff1c469e8793883d14871ad2ccb1706428139829",
   "weights": [
     {
       "shape": [
@@ -115,6 +119,9 @@
       "length": 30
     }
   ],
-  "weights_sha256": "ce6d7794a176aef8dffed97c62ba3aa856ec2933f1a1a6397168b95c021e8f2b",
-  "source_sha256": "4b77939e64310f4446198b45442cad5d53f1f923cb6cdc4c70b158ec9cd7e046"
+  "weights_sha256": "3d65a05d5049c5853d6812fef6495b351f1b7c093ba7794f215037de069b6ee1",
+  "source_sha256": "9387bdbf9f17a8174448c9244c2ba89a666554afca4986267107ba49c811b193",
+  "prototype_trial_ready": true,
+  "ready_for_default_use": false,
+  "known_validation_tradeoff": "Accepted correct THIRSTY validation outputs 82/97 versus 87/97, with unchanged 88/97 top-1 matches."
 }

@@ -28,7 +28,30 @@ export function normalize(raw) {
   }
   return out;
 }
-export function extract(hand, pose) {
+// Port of aspect_normalization.correct, after the original v2 normalization.
+export function correctAspect(features,width,height) {
+  if(features.length!==150||!Array.from(features).every(Number.isFinite)||
+    ![width,height].every(n=>Number.isFinite(n)&&n>0))throw Error('Invalid camera landmark dimensions.');
+  const out=Float32Array.from(features),factor=f(width/height);
+  const norm=(x,y,z)=>f(Math.sqrt(f(f(f(x*x)+f(y*y))+f(z*z))));
+  for(const start of [0,63]){
+    for(let j=0;j<21;j++){out[start+j*3]=f(out[start+j*3]*factor);out[start+j*3+2]=f(out[start+j*3+2]*factor);}
+    const origin=out.slice(start,start+3);
+    for(let j=0;j<63;j++)out[start+j]=f(out[start+j]-origin[j%3]);
+    const scale=Math.max(norm(out[start+27],out[start+28],out[start+29]),f(1e-6));
+    for(let j=0;j<63;j++)out[start+j]=f(out[start+j]/scale);
+  }
+  for(let j=0;j<6;j++){out[126+j*4]=f(out[126+j*4]*factor);out[128+j*4]=f(out[128+j*4]*factor);}
+  const origin=[0,1,2].map(k=>f(f(out[126+k]+out[130+k])/2));
+  for(let j=0;j<6;j++)for(let k=0;k<3;k++)out[126+j*4+k]=f(out[126+j*4+k]-origin[k]);
+  const delta=[0,1,2].map(k=>f(out[130+k]-out[126+k]));
+  const scale=Math.max(norm(...delta),f(1e-6));
+  for(let j=0;j<6;j++)for(let k=0;k<3;k++)out[126+j*4+k]=f(out[126+j*4+k]/scale);
+  if(!Array.from(out).every(Number.isFinite))throw Error('Invalid corrected landmarks.');
+  return out;
+}
+
+export function extract(hand, pose, width, height) {
   const raw = new Float32Array(150), flags = [false,false,false];
   (hand.handedness || []).forEach((categories,i) => {
     const label = categories[0]?.categoryName;
@@ -44,7 +67,7 @@ export function extract(hand, pose) {
       raw.set([p.x,p.y,p.z,p.visibility ?? 0],126+i*4);
     });
   }
-  return {features:normalize(raw),flags};
+  return {features:correctAspect(normalize(raw),width,height),flags};
 }
 export function prepare(rows) {
   if (rows.length < 15) throw Error('Too few camera frames. Use brighter lighting and try again.');

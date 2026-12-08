@@ -1,5 +1,6 @@
-import {extract,prepare} from './features.mjs';
-import {buildClassifier,classify} from './classifier.mjs';
+import {extract,prepare} from './features.mjs?v=20261208-latest-model';
+import {buildClassifier,classify} from './classifier.mjs?v=20261208-latest-model';
+import {VOCABULARY,SOURCE_MODEL_SHA256,FEATURE_SCHEMA,INFERENCE_SHA256} from './vocabulary.mjs?v=20261208-latest-model';
 const CDN = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.35';
 const HAND = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 const POSE = 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';
@@ -20,10 +21,12 @@ export function loadEngine(notify=()=>{}) {
     await tf.setBackend('cpu'); await tf.ready();
     tasks = await import(`${CDN}/vision_bundle.mjs`);
     const [manifest,weights,wasm,hands,pose] = await Promise.all([
-      read('./model/model.json'),read('./model/weights.bin','arrayBuffer'),
+      read('./model/model.json?v=20261208-latest-model'),read('./model/weights.bin?v=20261208-latest-model','arrayBuffer'),
       tasks.FilesetResolver.forVisionTasks(`${CDN}/wasm`),
       read(HAND,'arrayBuffer'),read(POSE,'arrayBuffer')]);
     if (await sha(weights) !== manifest.weights_sha256) throw Error('Model check failed. Reload the app.');
+    if(manifest.source_sha256!==SOURCE_MODEL_SHA256||manifest.feature_schema!==FEATURE_SCHEMA||
+      manifest.inference_semantics_sha256!==INFERENCE_SHA256||JSON.stringify(manifest.labels)!==JSON.stringify(VOCABULARY))throw Error('The model and app versions differ. Reload the app.');
     spec=manifest;vision=wasm;handBytes=new Uint8Array(hands);poseBytes=new Uint8Array(pose);
     model=buildClassifier(tf,spec,weights);
     notify('Recognition is ready.');
@@ -61,7 +64,7 @@ export async function recognizeFrames(frames,signal,notify=()=>{}) {
     for (let i=0;i<frames.length;i++) {
       check();
       const frame=frames[i];
-      rows.push(extract(hands.detectForVideo(frame.image,frame.time),pose.detectForVideo(frame.image,frame.time)));
+      rows.push(extract(hands.detectForVideo(frame.image,frame.time),pose.detectForVideo(frame.image,frame.time),frame.image.width,frame.image.height));
       if(i%3===0){notify(`Reading your movement… ${Math.round((i+1)/frames.length*100)}%`);await new Promise(r=>setTimeout(r,0));}
     }
     const prepared=prepare(rows);

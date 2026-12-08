@@ -1,6 +1,7 @@
-import {loadEngine,recognizeFrames,createPreviewHandDetector,createPreviewPoseDetector} from './engine.mjs?v=20261208-body';
-import {startHandPreview} from './hand-preview.mjs?v=20261208-body';
-import {initReferences} from './references.mjs?v=20261208-body';
+import {loadEngine,recognizeFrames,createPreviewHandDetector,createPreviewPoseDetector} from './engine.mjs?v=20261208-latest-model';
+import {startHandPreview} from './hand-preview.mjs?v=20261208-latest-model';
+import {initReferences} from './references.mjs?v=20261208-latest-model';
+import {VOCABULARY} from './vocabulary.mjs?v=20261208-latest-model';
 const $=id=>document.getElementById(id), delay=ms=>new Promise(r=>setTimeout(r,ms));
 let stream,token=0,busy=false,aborter,installPrompt,lastWord='';
 let handPreview,phase='idle';
@@ -106,7 +107,7 @@ references=initReferences();
 window.addEventListener('pagehide',closeCamera);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)closeCamera();});
 window.addEventListener('offline',()=>status('You are offline. Opening the app or downloading tools may need a connection.'));
-const vocabulary=['hello','bye','please','thankyou','yes','no','go','wait','finish','drink','water','food','hungry','thirsty','home','mom','dad','callonphone','talk','listen','look','read','sick','sleep','happy','sad','bad','like','hot','open'];
+const vocabulary=VOCABULARY;
 function drawWords(){const query=$('search').value.trim().toLowerCase();$('vocabulary').replaceChildren();for(const word of vocabulary.filter(w=>pretty(w).toLowerCase().includes(query))){const item=document.createElement('button');item.type='button';item.className='word-chip';item.textContent=pretty(word);item.setAttribute('aria-label',`Watch ${pretty(word)} reference`);item.onclick=()=>openReference(word);$('vocabulary').append(item);}$('empty').hidden=$('vocabulary').childElementCount>0;}
 $('search').addEventListener('input',drawWords);drawWords();
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;$('install').hidden=false;});

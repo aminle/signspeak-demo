@@ -39,31 +39,44 @@ The classifier, exported weights, feature normalization, thresholds and capture
 sampling are unchanged. The 32 classifier and nine preprocessing compatibility
 checks still pass. These additions do not establish a new phone accuracy score.
 
-## Model and limitations
+## Current model and limitations
 
-The inference weights are exported from SignSpeak's frozen epoch-5 PopSign VIDEO
-baseline. The network is LSTM64 → LSTM32 → Dense64 ReLU → Dense30 softmax.
-Dropout has no effect at inference. Model input is 30 × 150 normalized hand and
-upper-body features with schema `signspeak-landmarks-v2`.
+The phone uses the same frozen CAR prototype checkpoint as the latest laptop
+version: SHA-256
+`9387bdbf9f17a8174448c9244c2ba89a666554afca4986267107ba49c811b193`.
+The vocabulary has 30 isolated ASL words; CAR replaces MOM. The network remains
+LSTM64 → LSTM32 → Dense64 ReLU → Dense30 softmax. Dropout is inactive at inference.
 
-The browser uses TensorFlow.js 4.22.0 and MediaPipe Tasks Vision 0.10.35 with
-Hand Landmarker (2 hands) and Pose Landmarker Lite (1 pose). It processes up to
-30 sampled camera frames after a two-second capture. Preview mirroring is only
-visual. A fresh VIDEO tracker is created for each attempt. The Python trim,
-round-to-even resampling, normalization, and coverage rules are ported to JS.
+Input is 30 × 150 normalized hand and six upper-body landmark features, with
+schema `signspeak-landmarks-v3-aspect-height`. After the original normalization,
+x/z coordinates are corrected using each captured image's actual width/height,
+then each group is re-centered and scaled. Missing groups and pose visibility
+are preserved. A single prediction batch contains the original sequence and its
+anatomical mirror (hand/pose sides swapped and x reflected). The two probability
+vectors are averaged. Confidence rounds to four decimals before the unchanged
+80% acceptance threshold is applied. The inference fingerprint is
+`113d5d5778e54aaa12a85676ff1c469e8793883d14871ad2ccb1706428139829`.
 
-The original Python model scored 78.74% top-1 on 2,281 videos from a custom
-signer-disjoint PopSign split. This is not the mobile/browser accuracy. The
-browser version needs broader Android/iPhone and signer testing. Word confusions
-remain; confidence is not calibrated correctness. Confirm before using Speak.
-This is isolated-word recognition, not sentence translation or an interpreter.
+TensorFlow.js 4.22.0 and MediaPipe Tasks Vision 0.10.35 run in the browser. The
+recognizer uses fresh Hand Landmarker and Pose Landmarker Lite trackers per
+attempt. Preview trackers are separate. Capture, hand-active trimming,
+round-to-even sampling and tracking-quality gates remain unchanged.
 
-The exported classifier matched Python's top prediction in 32 verification cases
-(30 held-out feature sequences plus two synthetic inputs), with a maximum
-probability difference of 0.000000537. Nine preprocessing checks matched frame
-selection and tracking-quality decisions. Chrome also loaded both landmark
-detectors, processed 15 blank frames, and correctly rejected the empty capture.
-These are compatibility checks, not a new accuracy evaluation or phone benchmark.
+The frozen laptop prototype scored 2058/2242 (91.79%) on reused internal
+regression clips; validation top-1 was 85.71%. These are not physical-phone
+accuracy estimates. Its documented THIRSTY acceptance tradeoff remains:
+82/97 accepted correct validation outputs versus 87/97 previously. Strict
+readiness remains false; this is an assessed prototype for trials.
+
+The updated browser implementation matched Python's labels, rounded confidence
+and acceptance decisions in 68 compatibility cases. Maximum probability error
+was 0.000000477. Thirty-five aspect-correction cases matched, as did nine prior
+frame-selection/quality cases. Compatibility does not establish accuracy on
+new signers, cameras or physical phones. Confirm results before using speech.
+This recognizes isolated words, not continuous signing or ASL sentence grammar.
+
+The earlier phone model is preserved in the preceding Git history and local
+recovery backup. Model conversion exports weights; it does not train a model.
 
 First use needs internet for model/library downloads. The service worker caches
 the interface and reference catalog, not the complete ML runtime or YouTube
