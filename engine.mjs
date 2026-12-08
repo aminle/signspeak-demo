@@ -38,6 +38,12 @@ export async function createPreviewHandDetector() {
     baseOptions:{modelAssetBuffer:handBytes,delegate:'CPU'},runningMode:'VIDEO',numHands:2,
     minHandDetectionConfidence:.5,minHandPresenceConfidence:.5,minTrackingConfidence:.5});
 }
+export async function createPreviewPoseDetector() {
+  await loadEngine();
+  return tasks.PoseLandmarker.createFromOptions(vision,{
+    baseOptions:{modelAssetBuffer:poseBytes,delegate:'CPU'},runningMode:'VIDEO',numPoses:1,
+    minPoseDetectionConfidence:.5,minPosePresenceConfidence:.5,minTrackingConfidence:.5});
+}
 export async function recognizeFrames(frames,signal,notify=()=>{}) {
   await loadEngine(notify);
   let hands,pose;

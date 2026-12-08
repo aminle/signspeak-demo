@@ -4,14 +4,15 @@
 <meta name="theme-color" content="#087e77"><meta name="description" content="Try SignSpeak: a 30-word ASL recognition research prototype. Camera recognition runs in your browser.">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="apple-touch-icon" href="./icon-192.png">
-<link rel="stylesheet" href="./style.css?v=20261208-hand-guide"><title>SignSpeak · A little sign, a clearer connection</title>
+<link rel="stylesheet" href="./style.css?v=20261208-body"><title>SignSpeak · A little sign, a clearer connection</title>
 <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js" crossorigin="anonymous"></script>
-<script type="module" src="./app.mjs?v=20261208-hand-guide"></script></head>
+<script type="module" src="./app.mjs?v=20261208-body"></script></head>
 <body><div class="shell"><header><a class="brand" href="./" aria-label="SignSpeak home"><img src="./icon.svg" alt="" width="36" height="36">Sign<span>Speak</span></a><span class="pill">Research preview</span></header>
 <main>
 <section id="translate" aria-labelledby="intro"><p class="eyebrow">A LITTLE SIGN. A CLEARER CONNECTION.</p><h1 id="intro">Let your hands<br>do the talking<span>.</span></h1><p class="lede">One sign, one word. Try 30 everyday ASL signs.</p>
 <div class="camera" id="camera-box"><video id="camera" playsinline muted autoplay aria-label="Your mirrored camera preview"></video><canvas id="hand-overlay" class="hand-overlay" aria-hidden="true"></canvas><div class="frame-guide" aria-hidden="true"></div><div id="overlay"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="7" y="18" width="50" height="36" rx="9"/><circle cx="32" cy="36" r="10"/><path d="M20 18l5-8h14l5 8"/></svg><strong>Your space to sign</strong><span>Keep your hands and upper body in view.</span></div><span class="camera-tag">Camera stays on your device</span></div>
-<div id="tracking-row" class="tracking-row" hidden><span id="hand-status" role="status" aria-live="polite">Starting hand tracking…</span><label class="tracking-toggle"><input id="show-hands" type="checkbox" checked> Hand skeleton</label></div>
+<div id="tracking-row" class="tracking-row" hidden><span id="hand-status" role="status" aria-live="polite">Starting hand tracking…</span><label class="tracking-toggle"><input id="show-hands" type="checkbox" checked> Skeleton</label></div>
+<p class="tracking-legend">Hands: yellow / cyan · Upper body: purple</p>
 <div class="actions"><button id="open" class="primary">Open camera <span aria-hidden="true">↗</span></button><button id="record" class="primary" hidden disabled>Recognize sign <span aria-hidden="true">→</span></button><button id="stop" class="secondary" hidden>Close</button></div>
 <div class="status-box"><span class="status-dot" aria-hidden="true"></span><p id="status" role="status" aria-live="polite">Your camera starts only when you choose. Recognition runs here in your browser.</p></div>
 <button id="show-references" class="reference-shortcut" type="button">Watch a sign reference <span aria-hidden="true">▷</span></button>

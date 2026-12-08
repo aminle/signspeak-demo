@@ -1,6 +1,6 @@
-import {loadEngine,recognizeFrames,createPreviewHandDetector} from './engine.mjs?v=20261208-hand-guide';
-import {startHandPreview} from './hand-preview.mjs?v=20261208-hand-guide';
-import {initReferences} from './references.mjs?v=20261208-hand-guide';
+import {loadEngine,recognizeFrames,createPreviewHandDetector,createPreviewPoseDetector} from './engine.mjs?v=20261208-body';
+import {startHandPreview} from './hand-preview.mjs?v=20261208-body';
+import {initReferences} from './references.mjs?v=20261208-body';
 const $=id=>document.getElementById(id), delay=ms=>new Promise(r=>setTimeout(r,ms));
 let stream,token=0,busy=false,aborter,installPrompt,lastWord='';
 let handPreview,phase='idle';
@@ -29,15 +29,15 @@ $('open').onclick=async()=>{
     overlay('Get comfortable. Your hands and upper body should be visible.');
     await loadEngine(text=>{if(own===token)status(text)});
     if(own!==token)return;
-    $('tracking-row').hidden=false;$('hand-status').textContent='Starting hand tracking…';
+    $('tracking-row').hidden=false;$('hand-status').textContent='Starting hand and upper-body tracking…';
     try{
       const preview=await startHandPreview({video:$('camera'),canvas:$('hand-overlay'),container:$('camera-box'),
-        createDetector:createPreviewHandDetector,enabled:$('show-hands').checked,
+        createDetector:createPreviewHandDetector,createPoseDetector:createPreviewPoseDetector,enabled:$('show-hands').checked,
         isCapturing:()=>phase==='capture',isProcessing:()=>phase==='inference',
         onStatus:text=>{if(own===token)$('hand-status').textContent=text;}});
       if(own!==token){preview.close();return;}
       handPreview=preview;
-    }catch(_){$('hand-status').textContent='Hand preview unavailable. Recognition is ready.';}
+    }catch(_){$('hand-status').textContent='Skeleton preview unavailable. Recognition is ready.';}
     overlay('');
     $('record').disabled=false;status('Ready. Tap Recognize sign when you are comfortably in frame.');
   }catch(e){

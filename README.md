@@ -16,10 +16,12 @@ guide loads a YouTube player only after the user chooses Watch example.
 ## Hand skeletons and video guide — 8 December 2026
 
 Open the camera to see tracked finger joints and hand connections over the
-mirrored preview. Hand skeleton can be switched off. Preview tracking uses a
-separate Hand Landmarker, a smaller image and a limited update rate; it slows
+mirrored preview. Purple shoulder, elbow and wrist landmarks connect the upper
+body; hands use yellow/cyan connections and white finger joints. The Skeleton
+switch controls both. Preview tracking uses separate Hand and Pose Landmarkers,
+a smaller image and a limited update rate; it slows
 during capture and pauses while recognition processes the saved frames. Closing
-the camera, leaving the tab or changing screens closes the preview tracker.
+the camera, leaving the tab or changing screens closes both preview trackers.
 The overlay never appears in the raw camera frames used by the classifier.
 The skeleton indicates detected hands, not whether a sign is correct. Device
 performance still needs testing on physical phones.

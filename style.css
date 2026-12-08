@@ -18,3 +18,5 @@
 .reference-status{font-size:12px;color:#597366;line-height:1.7}
 .chips button{border:1px solid #dee8d8;min-height:48px;cursor:pointer}
 .chips button:hover{background:#e0eedc;border-color:#087e77}
+
+.tracking-legend{margin:8px 0 0;font-size:11px;color:#597366}.tracking-row #hand-status{flex:1;min-width:0}

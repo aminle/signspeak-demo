@@ -34,7 +34,7 @@ export function initReferences(){
     $('reference-player').append(frame);$('reference-player').hidden=false;
     message.textContent='If the player cannot open, tap Open video. Use the player settings for slower playback.';
   });
-  const ready=fetch('./references.json?v=20261208-hand-guide').then(r=>{
+  const ready=fetch('./references.json?v=20261208-body').then(r=>{
     if(!r.ok)throw Error('Reference guide unavailable');return r.json();
   }).then(data=>{
     if(!Array.isArray(data.references)||data.references.length!==30||!data.references.every(validReference)||new Set(data.references.map(r=>r.word)).size!==30)throw Error('Incomplete reference guide');
