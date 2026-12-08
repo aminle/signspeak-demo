@@ -10,7 +10,32 @@ The site is static and can run on GitHub Pages. No Python server or account is
 required for visitors. Camera images and landmarks remain in browser memory and
 are discarded after each attempt. There is no analytics or recording upload.
 GitHub serves the app; jsDelivr serves libraries; Google serves detector models.
-The device/browser speech service controls text-to-speech behavior.
+The device/browser speech service controls text-to-speech behavior. The video
+guide loads a YouTube player only after the user chooses Watch example.
+
+## Hand skeletons and video guide — 8 December 2026
+
+Open the camera to see tracked finger joints and hand connections over the
+mirrored preview. Hand skeleton can be switched off. Preview tracking uses a
+separate Hand Landmarker, a smaller image and a limited update rate; it slows
+during capture and pauses while recognition processes the saved frames. Closing
+the camera, leaving the tab or changing screens closes the preview tracker.
+The overlay never appears in the raw camera frames used by the classifier.
+The skeleton indicates detected hands, not whether a sign is correct. Device
+performance still needs testing on physical phones.
+
+Choose **Watch a sign reference**, open **Guide**, or tap a word in **Words**.
+All 30 currently supported labels have a teaching-video link. Videos are from
+ASL University / Dr. Bill Vicars, selected from the publisher's public
+[video index](https://www.lifeprint.com/search/index.htm), with links to the
+corresponding source pages. Videos stream through YouTube's privacy-enhanced
+embed; Open video is available if embedding is blocked. No source video files
+are hosted in this repository. Teaching variants can differ from the model's
+training examples. The guide selection does not set a recognition target.
+
+The classifier, exported weights, feature normalization, thresholds and capture
+sampling are unchanged. The 32 classifier and nine preprocessing compatibility
+checks still pass. These additions do not establish a new phone accuracy score.
 
 ## Model and limitations
 
@@ -39,13 +64,15 @@ detectors, processed 15 blank frames, and correctly rejected the empty capture.
 These are compatibility checks, not a new accuracy evaluation or phone benchmark.
 
 First use needs internet for model/library downloads. The service worker caches
-the interface, not the complete ML runtime; offline recognition is not promised.
+the interface and reference catalog, not the complete ML runtime or YouTube
+videos; offline recognition and reference playback are not promised.
 
 ## Attribution
 
 - [PopSign](https://www.popsign.org/): source dataset for the trained classifier.
 - [MediaPipe](https://github.com/google-ai-edge/mediapipe): hand and pose models/tools.
 - [TensorFlow.js](https://github.com/tensorflow/tfjs): browser model inference.
+- [ASL University](https://www.lifeprint.com/): public teaching-video references.
 
 Raw datasets, training samples, webcam recordings, credentials, and Python
 environments are not included in this demo repository.

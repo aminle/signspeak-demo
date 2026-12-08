@@ -31,6 +31,13 @@ export function loadEngine(notify=()=>{}) {
   })().catch(e=>{loading=null;throw e});
   return loading;
 }
+// Preview has its own tracker; captured-frame recognition starts with fresh trackers.
+export async function createPreviewHandDetector() {
+  await loadEngine();
+  return tasks.HandLandmarker.createFromOptions(vision,{
+    baseOptions:{modelAssetBuffer:handBytes,delegate:'CPU'},runningMode:'VIDEO',numHands:2,
+    minHandDetectionConfidence:.5,minHandPresenceConfidence:.5,minTrackingConfidence:.5});
+}
 export async function recognizeFrames(frames,signal,notify=()=>{}) {
   await loadEngine(notify);
   let hands,pose;
